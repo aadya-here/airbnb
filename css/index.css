@@ -1,0 +1,520 @@
+/* ============================================================
+   BEYOND BOMBAY — HOME PAGE STYLES (index.css)
+   Imports main.css · Adds page-specific rules only
+   ============================================================ */
+
+@import url('main.css');
+
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  max-height: 85vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10rem 5rem 6rem var(--space-lg);
+  position: relative;
+  z-index: 2;
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5.2vw, 2rem);
+  font-weight: 400;
+  line-height: 1.07;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 1.5rem 0 2rem;
+}
+
+.hero-headline em {
+  font-style: italic;
+  color: var(--rust);
+}
+
+.hero-sub {
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--ink-soft);
+  max-width: 400px;
+  line-height: 1.2;
+  margin-bottom: 3rem;
+}
+
+.hero-right {
+  position: relative;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.hero-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-img-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── MANIFESTO BAND ── */
+.manifesto {
+  background: var(--ink);
+  padding: 2rem var(--space-lg);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.manifesto::before {
+  content: 'BOMBAY';
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: 20vw;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.028);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.manifesto-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--ivory);
+  max-width: 1000px;
+  margin: 0 auto;
+  line-height: 1.5;
+  position: relative;
+  z-index: 2;
+}
+
+.manifesto-quote span { color: var(--gold-light); }
+
+/* ── EXPERIENCES SECTION ── */
+.experiences {
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.exp-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Zigzag card */
+.exp-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 520px;
+  border-top: 1px solid var(--border);
+}
+
+.exp-item:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+/* Flip layout for every other card */
+.exp-item.reverse {
+  direction: rtl;
+}
+
+.exp-item.reverse > * {
+  direction: ltr;
+}
+
+/* Visual panel */
+.exp-visual {
+  position: relative;
+  overflow: hidden;
+  background: var(--cream);
+  min-height: 400px;
+}
+
+/* ── FIX: experience images display normally, no carousel opacity tricks ── */
+.exp-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s ease;
+}
+
+.exp-item:hover .exp-visual img {
+  transform: scale(1.04);
+}
+
+/* Content panel */
+.exp-content {
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.4rem;
+}
+
+.exp-tag {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.exp-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 2.4vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.exp-title em { font-style: italic; }
+
+.exp-desc {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--ink-soft);
+  line-height: 1.88;
+  max-width: 400px;
+}
+
+.exp-meta {
+  display: flex;
+  gap: 2.5rem;
+  padding-top: 0.25rem;
+}
+
+.exp-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.exp-meta-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+
+.exp-meta-value {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+/* ── TESTIMONIALS ── */
+.testimonials {
+  background: var(--cream);
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.testimonial-carousel {
+  margin-top: 4rem;
+  overflow: hidden;
+}
+
+.testimonial-track {
+  display: flex;
+  gap: 2rem;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.testimonial-card {
+  /* min-width: calc(50% - 1rem); */
+  max-width: fit-content;
+  flex-shrink: 0;
+  background: var(--ivory);
+  padding: 1.1rem;
+  border: 1px solid var(--border);
+  position: relative;
+  box-sizing: border-box;
+}
+
+.testimonial-card::before {
+  content: '\201C';
+  position: absolute;
+  top: 1.2rem;
+  left: 1.8rem;
+  font-family: var(--font-display);
+  font-size: 5.5rem;
+  line-height: 1;
+  color: var(--gold-pale);
+  pointer-events: none;
+  user-select: none;
+}
+
+.testimonial-text {
+  font-family: var(--font-display);
+  max-width: 80vw;
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1.72;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.testimonial-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--stone);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.testimonial-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.testimonial-name {
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+
+.testimonial-origin {
+  font-size: 0.7rem;
+  color: var(--stone);
+  letter-spacing: 0.08em;
+  margin-top: 0.1rem;
+}
+
+.testimonial-stars {
+  color: var(--gold);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  margin-top: 0.25rem;
+}
+
+.carousel-controls {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
+.carousel-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.carousel-btn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.carousel-btn svg path {
+  stroke: var(--ink);
+  transition: stroke var(--transition);
+}
+
+.carousel-btn:hover svg path {
+  stroke: var(--ivory);
+}
+
+/* Photo strip */
+.photo-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+  margin-top: 4rem;
+}
+
+.photo-strip-item {
+  aspect-ratio: 4 / 5;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+}
+
+.photo-strip-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.photo-strip-item:hover img {
+  transform: scale(1.06);
+}
+
+.photo-strip-placeholder {
+  width: 100%;
+  height: 100%;
+}
+
+.photo-strip-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── ABOUT US ── */
+.about {
+  padding: var(--space-xl) var(--space-lg);
+  background: var(--ivory);
+}
+
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-visual {
+  position: relative;
+}
+
+.about-visual img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+  max-height: 80vh;
+
+}
+
+/* Decorative offset accent block behind the photo */
+.about-visual-accent {
+  position: absolute;
+  inset: -1.2rem -1.2rem 1.2rem 1.2rem;
+  border: 1px solid var(--border);
+  z-index: -1;
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.about-text {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--ink-soft);
+  line-height: 1.9;
+}
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .hero-left {
+    padding: 8rem 1.5rem 4rem;
+  }
+
+  .hero-right {
+    height: 60vw;
+  }
+
+  .manifesto {
+    padding: 4rem 1.5rem;
+  }
+
+  .experiences {
+    padding: 5rem 1.5rem;
+  }
+
+  .exp-item,
+  .exp-item.reverse {
+    grid-template-columns: 1fr;
+    direction: ltr;
+  }
+
+  .exp-item.reverse .exp-visual {
+    order: -1;
+  }
+
+  .exp-visual {
+    min-height: 55vw;
+  }
+
+  .exp-content {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .exp-meta {
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .testimonials {
+    padding: 5rem 1.5rem;
+  }
+
+  .testimonial-card {
+    min-width: calc(90vw);
+  }
+
+  .photo-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .photo-strip-item:nth-child(n+4) {
+    display: none;
+  }
+
+  .about-inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .about-visual-accent {
+    display: none;
+  }
+}

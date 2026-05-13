@@ -1,0 +1,357 @@
+/* ============================================================
+   BEYOND BOMBAY — ABOUT PAGE STYLES (about.css)
+   Imports main.css · Adds page-specific rules only
+   ============================================================ */
+
+@import url('main.css');
+
+/* ── PAGE HEADER ── */
+.page-header {
+  padding: 10rem var(--space-lg) 6rem;
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Giant watermark word */
+.page-header::after {
+  content: 'OUR STORY';
+  position: absolute;
+  bottom: -2rem;
+  right: 2rem;
+  font-family: var(--font-display);
+  font-size: 12vw;
+  font-weight: 600;
+  color: rgba(196, 146, 42, 0.055);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.06;
+  color: var(--ink);
+  max-width: 680px;
+  margin-top: 1.5rem;
+}
+
+.page-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+/* ── ABOUT MAIN SECTION ── */
+.about-section {
+  padding: var(--space-xl) var(--space-lg);
+}
+
+/* Image + text grid */
+.about-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: start;
+  margin-bottom: 7rem;
+}
+
+/* Photo block */
+.about-photo-wrap {
+  position: relative;
+}
+
+.about-photo-frame {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Shadow duplicate frame — editorial detail */
+.about-photo-frame::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  right: -10px;
+  width: calc(100% - 1.5rem);
+  height: calc(100% - 1.5rem);
+  border: 1px solid var(--border);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+/* Placeholder state */
+.about-photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--gold-pale), var(--cream));
+  position: relative;
+  z-index: 1;
+}
+
+.about-photo-placeholder p {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--stone);
+  text-align: center;
+  padding: 2rem;
+}
+
+.about-photo-caption {
+  margin-top: 1rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone);
+  text-align: center;
+}
+
+/* Text block */
+.about-text {}
+
+.about-pull-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.42;
+  color: var(--ink);
+  margin: 1.5rem 0 2rem;
+}
+
+.about-pull-quote span { color: var(--gold); }
+
+.about-body {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--ink-soft);
+  line-height: 1.92;
+}
+
+.about-body p + p {
+  margin-top: 1.2rem;
+}
+
+/* ── HOST CARDS ── */
+.host-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 5rem;
+  padding-top: 5rem;
+  border-top: 1px solid var(--border);
+}
+
+.host-card {
+  padding: 3rem;
+  border: 1px solid var(--border);
+  background: var(--cream);
+}
+
+.host-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--stone);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.host-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.host-name {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+
+.host-from {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.25rem;
+}
+
+.host-bio {
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: var(--ink-soft);
+  line-height: 1.88;
+}
+
+/* ── PHILOSOPHY STRIP ── */
+.philosophy {
+  background: var(--ink);
+  padding: 6rem var(--space-lg);
+}
+
+.philosophy .section-header .t-display {
+  color: var(--ivory);
+}
+
+.philosophy .section-header .t-display em {
+  color: var(--gold-light);
+}
+
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin-top: 4rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.philosophy-item {
+  padding: 3rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.philosophy-item:last-child {
+  border-right: none;
+}
+
+.philosophy-num {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 300;
+  color: rgba(196, 146, 42, 0.28);
+  line-height: 1;
+  margin-bottom: 1.5rem;
+}
+
+.philosophy-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ivory);
+  margin-bottom: 0.75rem;
+}
+
+.philosophy-desc {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.42);
+  line-height: 1.82;
+}
+
+/* ── CTA SECTION ── */
+.about-cta {
+  padding: var(--space-xl) var(--space-lg);
+  text-align: center;
+  position: relative;
+}
+
+.about-cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--space-lg);
+  right: var(--space-lg);
+  height: 1px;
+  background: var(--border);
+}
+
+.about-cta .t-display {
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  margin-bottom: 1.5rem;
+}
+
+.about-cta-sub {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  max-width: 460px;
+  margin: 0 auto 3rem;
+  line-height: 1.8;
+}
+
+.about-cta-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+  .page-header {
+    padding: 7rem 1.5rem 4rem;
+  }
+
+  .about-section {
+    padding: 4rem 1.5rem;
+  }
+
+  .about-intro {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .host-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .philosophy {
+    padding: 4rem 1.5rem;
+  }
+
+  .philosophy-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .philosophy-item {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 2rem 0;
+  }
+
+  .philosophy-item:last-child {
+    border-bottom: none;
+  }
+
+  .about-cta {
+    padding: 5rem 1.5rem;
+  }
+
+  .about-cta::before {
+    left: 1.5rem;
+    right: 1.5rem;
+  }
+}
